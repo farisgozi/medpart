@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Medpart brand tokens */
+    --color-navy: #1E4A8F;
+    --color-navy-hover: #173A72;
+    --color-navy-deep: #112B55;
+    --color-navy-muted: #E8EEF8;
+    --color-ink: #111C34;
+    --color-ink-soft: #2C3A58;
+    --color-slate-mp: #5A6A8C;
+    --color-line: #D8E2F0;
+    --color-page: #EEF2F8;
+    --color-scanner: #121A2D;
+    --color-teal-mp: #0F766E;
+    --color-green-mp: #15803D;
+    --color-red-mp: #B91C1C;
+    --color-amber-mp: #B45309;
+
+    --animate-fade-up: fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-scanline: scanline 2.2s ease-in-out infinite;
+    --animate-pop: pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline {
+    0%, 100% { transform: translateY(0); opacity: 0.25; }
+    50% { transform: translateY(180px); opacity: 1; }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+:root {
+    --background: #EEF2F8;
+    --foreground: #111C34;
+    --card: #FFFFFF;
+    --card-foreground: #111C34;
+    --popover: #FFFFFF;
+    --popover-foreground: #111C34;
+    --primary: #1E4A8F;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E8EEF8;
+    --secondary-foreground: #1E4A8F;
+    --muted: #E8EEF8;
+    --muted-foreground: #5A6A8C;
+    --accent: #E8EEF8;
+    --accent-foreground: #1E4A8F;
+    --destructive: #C22828;
+    --border: #D8E2F0;
+    --input: #D8E2F0;
+    --ring: #1E4A8F;
+    --chart-1: #1E4A8F;
+    --chart-2: #0F766E;
+    --chart-3: #5B8BD9;
+    --chart-4: #B45309;
+    --chart-5: #94A3B8;
+    --radius: 0.75rem;
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #111C34;
+    --sidebar-primary: #1E4A8F;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #EBF2FC;
+    --sidebar-accent-foreground: #1E4A8F;
+    --sidebar-border: #D8E2F0;
+    --sidebar-ring: #1E4A8F;
+}
+
+.dark {
+    --background: #0B1222;
+    --foreground: #F1F5FB;
+    --card: #121A2D;
+    --card-foreground: #F1F5FB;
+    --popover: #121A2D;
+    --popover-foreground: #F1F5FB;
+    --primary: #5B8BD9;
+    --primary-foreground: #0B1222;
+    --secondary: #1E293B;
+    --secondary-foreground: #F1F5FB;
+    --muted: #1E293B;
+    --muted-foreground: #9FB0CF;
+    --accent: #1E293B;
+    --accent-foreground: #F1F5FB;
+    --destructive: #F87171;
+    --border: #23304A;
+    --input: #23304A;
+    --ring: #5B8BD9;
+    --chart-1: #5B8BD9;
+    --chart-2: #2DD4BF;
+    --chart-3: #93C5FD;
+    --chart-4: #FBBF24;
+    --chart-5: #64748B;
+    --sidebar: #121A2D;
+    --sidebar-foreground: #F1F5FB;
+    --sidebar-primary: #5B8BD9;
+    --sidebar-primary-foreground: #0B1222;
+    --sidebar-accent: #1E293B;
+    --sidebar-accent-foreground: #F1F5FB;
+    --sidebar-border: #23304A;
+    --sidebar-ring: #5B8BD9;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground antialiased;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer components {
+  .mp-card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(17,28,52,0.04)];
+  }
+  .mp-input {
+    @apply h-11 rounded-xl border-line bg-white text-sm placeholder:text-[#8E9EB8] focus-visible:border-navy focus-visible:ring-navy/20;
+  }
+  .mp-btn {
+    @apply h-11 rounded-xl px-4 text-sm font-semibold;
+  }
+}

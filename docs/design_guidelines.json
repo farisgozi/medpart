@@ -1,0 +1,283 @@
+{
+  "theme": "light",
+  "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST / UNIVERSITY BRAND (Deep Royal Navy, Cool Grey Tint, Pure White Cards)",
+  "language": "id",
+  "locale": "id-ID",
+  "fonts": {
+    "heading": "Plus Jakarta Sans Variable",
+    "body": "Plus Jakarta Sans Variable",
+    "mono": "JetBrains Mono Variable",
+    "import_statement": "@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";"
+  },
+  "typography": {
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "hierarchy_rules": {
+      "h1": "text-3xl sm:text-4xl font-bold tracking-tight text-[#111c34]",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight text-[#111c34]",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight text-[#111c34]",
+      "h4": "text-lg sm:text-xl font-semibold text-[#111c34]",
+      "body": "text-base leading-relaxed text-[#2c3a58]",
+      "caption": "text-sm text-[#5a6a8c]",
+      "overline": "text-xs font-bold uppercase tracking-[0.15em] text-[#1E4A8F]"
+    }
+  },
+  "colors": {
+    "brand_primary": "#1E4A8F",
+    "brand_primary_hover": "#173A72",
+    "brand_primary_active": "#112B55",
+    "brand_primary_muted": "#E8EEF8",
+    "accent": "#1E4A8F",
+    "on_accent": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#EEF2F8",
+        "on_bg": "#111C34",
+        "on_bg_muted": "#5A6A8C",
+        "roles": {
+          "link": "#1E4A8F",
+          "error": "#C22828",
+          "success": "#1B7A4B",
+          "warning": "#B86200",
+          "teal_info": "#0F766E"
+        }
+      },
+      {
+        "name": "card",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#111C34",
+        "on_bg_muted": "#5A6A8C",
+        "roles": {
+          "link": "#1E4A8F",
+          "error": "#C22828",
+          "success": "#1B7A4B",
+          "warning": "#B86200",
+          "teal_info": "#0F766E",
+          "border": "#D8E2F0"
+        }
+      },
+      {
+        "name": "sidebar",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#111C34",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "active_bg": "#EBF2FC",
+          "active_text": "#1E4A8F",
+          "border": "#D8E2F0"
+        }
+      },
+      {
+        "name": "hero_banner",
+        "kind": "solid",
+        "bg": "#1E4A8F",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#D6E4FA",
+        "roles": {
+          "badge_bg": "#FFFFFF",
+          "badge_text": "#1E4A8F",
+          "secondary_badge_bg": "rgba(255,255,255,0.18)",
+          "secondary_badge_text": "#FFFFFF"
+        }
+      },
+      {
+        "name": "scanner_panel",
+        "kind": "solid",
+        "bg": "#121A2D",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#9FB0CF",
+        "roles": {
+          "reticle_border": "#38BDF8",
+          "status_badge_bg": "#1E293B",
+          "status_badge_text": "#4ADE80"
+        }
+      },
+      {
+        "name": "certificate_canvas",
+        "kind": "solid",
+        "bg": "#FAFCFF",
+        "on_bg": "#111C34",
+        "on_bg_muted": "#5A6A8C",
+        "roles": {
+          "gold_seal": "#A16207",
+          "border": "#1E4A8F"
+        }
+      },
+      {
+        "name": "bottom_nav",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#64748B",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "active_text": "#1E4A8F",
+          "active_bar": "#1E4A8F",
+          "border": "#E2E8F0"
+        }
+      }
+    ],
+    "semantic_statuses": {
+      "quota_available": {
+        "text": "#0F766E",
+        "bg": "#CCFBF1",
+        "border": "#99F6E4"
+      },
+      "quota_full": {
+        "text": "#B91C1C",
+        "bg": "#FEE2E2",
+        "border": "#FECACA"
+      },
+      "registered": {
+        "text": "#15803D",
+        "bg": "#DCFCE7",
+        "border": "#BBF7D0"
+      },
+      "present": {
+        "text": "#15803D",
+        "bg": "#DCFCE7",
+        "border": "#BBF7D0"
+      },
+      "waiting_approval": {
+        "text": "#B45309",
+        "bg": "#FEF3C7",
+        "border": "#FDE68A"
+      },
+      "rejected": {
+        "text": "#B91C1C",
+        "bg": "#FEE2E2",
+        "border": "#FECACA"
+      }
+    }
+  },
+  "entry_surfaces": {
+    "/": "split hero — brand + CTA left, seeded product grid right",
+    "/login": "branded centered card — logo M, tagline 'Medpart — Event kampus dalam satu tempat', email+password form, 'Masuk' primary button, 'Lihat kalender tanpa masuk' outline guest button",
+    "/register": "branded centered card — registration form with nama lengkap, email, password, NIM, role selector, and submit button",
+    "/kalender": "responsive split view — top month header + horizontal week-strip, search bar with category pills, event cards grid on light grey page with white rounded cards",
+    "/event/:id": "detail layout — navy hero banner with category & 'Gratis' tag, title, host BEM/HIMA name, 2-column key-value grid (Tanggal, Waktu, Lokasi, Gedung, Kuota), description, action bar (Simpan, Ingatkan saya, Daftar event)",
+    "/tiket/:id": "digital ticket layout — success header 'Pendaftaran berhasil', ticket card with event details, QR code, Ticket ID 'MP-SKD-XXXX', student info, and direct check-in schedule link",
+    "/tersimpan": "grid list of saved bookmarked events with live status badge and quick un-save button",
+    "/absensi": "scanner & attendance screen — camera scanner card with dark viewfinder + manual code input fallback, active time-window card with green indicator, scan action buttons",
+    "/sertifikat": "my certificates gallery — list of verified certificates with certificate preview card (E-Sertifikat, recipient name, signature, verify QR, No. ID, check-in/out timestamps) + 'Unduh PDF' button",
+    "/panitia/pengajuan": "event proposal form — multi-step organizer form for event name, date/time, venue/building/room, category, quota, check-in & check-out time windows, submission status list",
+    "/panitia/event": "organizer event management — list of active events, attendee roster, manual check-in override for registration desk, projected venue QR screen modal",
+    "/panitia/sertifikat": "e-certificate builder — template customization, title, body text, signer name, signature upload/canvas, and one-click bulk certificate distribution to 'Hadir' participants",
+    "/admin/pengajuan": "admin proposal moderation table — review pending submissions, approve dialog, reject dialog with mandatory reason field",
+    "/admin/role-requests": "admin role approval portal — list of student organizer/panitia role applications with organization proof & contact info",
+    "/admin/statistik": "analytics & recap dashboard — date/category filters, summary metric cards (total events, registrants, attendance rate), recharts attendance trends, and export CSV button",
+    "/admin/users": "user management table — list of registered students, organizers, and admins with role switching and search"
+  },
+  "layouts": {
+    "responsive_strategy": "Hybrid: Mobile-first bottom tab bar (< 768px) and Desktop side navigation menu (>= 768px) with wide content container",
+    "mobile_bottom_bar": {
+      "visible_on": "md:hidden",
+      "tabs": [
+        { "id": "kalender", "label": "Kalender", "icon": "Calendar", "path": "/kalender" },
+        { "id": "tersimpan", "label": "Tersimpan", "icon": "Bookmark", "path": "/tersimpan" },
+        { "id": "absensi", "label": "Absensi", "icon": "QrCode", "path": "/absensi" },
+        { "id": "sertifikat", "label": "Sertifikat", "icon": "Award", "path": "/sertifikat" }
+      ],
+      "active_indicator": "top 3px border/indicator in brand primary #1E4A8F with bold text"
+    },
+    "desktop_sidebar": {
+      "visible_on": "hidden md:flex",
+      "width": "w-64",
+      "brand_header": "Blue square 'M' logo + 'Medpart' text + 'Sistem Event Kampus' badge",
+      "sections": [
+        {
+          "heading": "Mahasiswa",
+          "items": [
+            { "label": "Kalender Event", "icon": "Calendar", "path": "/kalender" },
+            { "label": "Event Tersimpan", "icon": "Bookmark", "path": "/tersimpan" },
+            { "label": "Tiket & Absensi", "icon": "QrCode", "path": "/absensi" },
+            { "label": "Sertifikat Saya", "icon": "Award", "path": "/sertifikat" }
+          ]
+        },
+        {
+          "heading": "Panitia Event",
+          "items": [
+            { "label": "Pengajuan Event", "icon": "FilePlus", "path": "/panitia/pengajuan" },
+            { "label": "Kelola Event & QR", "icon": "Layers", "path": "/panitia/event" },
+            { "label": "Penerbitan Sertifikat", "icon": "FileCheck", "path": "/panitia/sertifikat" }
+          ]
+        },
+        {
+          "heading": "Admin Sistem",
+          "items": [
+            { "label": "Persetujuan Event", "icon": "CheckSquare", "path": "/admin/pengajuan" },
+            { "label": "Permintaan Role", "icon": "UserCheck", "path": "/admin/role-requests" },
+            { "label": "Rekap & Statistik", "icon": "BarChart3", "path": "/admin/statistik" },
+            { "label": "Kelola Pengguna", "icon": "Users", "path": "/admin/users" }
+          ]
+        }
+      ]
+    },
+    "page_container": "min-h-screen bg-[#EEF2F8] text-[#111C34] flex flex-col md:flex-row pb-20 md:pb-8",
+    "main_content": "flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full"
+  },
+  "component_styling": {
+    "card": "bg-white border border-[#D8E2F0] rounded-2xl shadow-sm p-4 sm:p-6 transition-all hover:border-[#BED0EB]",
+    "logo_mark": "w-10 h-10 rounded-xl bg-[#1E4A8F] text-white font-bold flex items-center justify-center text-xl shadow-md tracking-wider",
+    "button_primary": "bg-[#1E4A8F] hover:bg-[#173A72] text-white font-semibold rounded-xl px-4 py-2.5 shadow-sm transition-colors",
+    "button_outline": "bg-white hover:bg-[#F1F5FB] text-[#1E4A8F] border border-[#1E4A8F] font-semibold rounded-xl px-4 py-2.5 transition-colors",
+    "button_secondary": "bg-[#E8EEF8] hover:bg-[#D9E5F5] text-[#1E4A8F] font-semibold rounded-xl px-4 py-2.5 transition-colors",
+    "button_ghost": "hover:bg-[#E8EEF8] text-[#2C3A58] font-medium rounded-xl px-3 py-2 transition-colors",
+    "input": "bg-white border border-[#D8E2F0] focus:border-[#1E4A8F] focus:ring-2 focus:ring-[#1E4A8F]/20 rounded-xl px-3.5 py-2.5 text-[#111C34] placeholder:text-[#8E9EB8] text-sm",
+    "badge_teal": "bg-[#CCFBF1] text-[#0F766E] border border-[#99F6E4] px-2.5 py-1 rounded-full text-xs font-semibold",
+    "badge_green": "bg-[#DCFCE7] text-[#15803D] border border-[#BBF7D0] px-2.5 py-1 rounded-full text-xs font-semibold",
+    "badge_red": "bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA] px-2.5 py-1 rounded-full text-xs font-semibold",
+    "badge_amber": "bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] px-2.5 py-1 rounded-full text-xs font-semibold",
+    "calendar_day_circle": "w-9 h-9 flex items-center justify-center rounded-full text-sm font-semibold transition-all",
+    "calendar_day_selected": "bg-[#1E4A8F] text-white shadow-md font-bold",
+    "calendar_day_default": "text-[#2C3A58] hover:bg-[#E2EAF5]"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "hero_event_seminar",
+        "description": "Students in lecture hall for seminar event backdrop / card thumbnails",
+        "url": "https://images.unsplash.com/photo-1758270704286-83476deb3bd1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwzfHx1bml2ZXJzaXR5JTIwc2VtaW5hciUyMHN0dWRlbnRzJTIwY2FtcHVzfGVufDB8fHx8MTc5Njc5MTYwNHww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "workshop_event",
+        "description": "Audience and speaker at tech campus workshop",
+        "url": "https://images.unsplash.com/photo-1576085898323-218337e3e43c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxjYW1wdXMlMjBvcmdhbml6YXRpb24lMjBldmVudCUyMHdvcmtzaG9wfGVufDB8fHx8MTc5Njc5MTYwNHww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "symposium_event",
+        "description": "Students taking notes at career digital conference",
+        "url": "https://images.unsplash.com/photo-1758270704025-0e1a1793e1ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwc2VtaW5hciUyMHN0dWRlbnRzJTIwY2FtcHVzfGVufDB8fHx8MTc5Njc5MTYwNHww&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "motion": {
+    "default_transition": "transition-colors duration-150 ease-out",
+    "page_fade_in": "animate-in fade-in duration-200",
+    "modal_scale": "animate-in zoom-in-95 duration-150",
+    "qr_scan_pulse": "animate-pulse"
+  },
+  "accessibility": {
+    "wcag_level": "WCAG AA",
+    "contrast_ratio": "4.5:1 minimum on all body copy and interactive badges",
+    "focus_rings": "focus-visible:ring-2 focus-visible:ring-[#1E4A8F] focus-visible:ring-offset-2",
+    "test_id_convention": "All buttons, tabs, inputs, modals, action triggers, and status labels MUST carry kebab-case data-testid tags (e.g., data-testid='login-submit-btn', data-testid='event-card-register-btn', data-testid='tab-kalender', data-testid='checkin-scan-btn', data-testid='cert-download-btn')"
+  },
+  "instructions_to_main_agent": [
+    "Faithfully implement the 8-screen mobile visual language (Light grey #EEF2F8 bg, White rounded-2xl cards with #D8E2F0 border, Royal Navy #1E4A8F primary buttons and accents, M-tile logo mark, Teal/Green/Red status badges).",
+    "Provide responsive adaptation: On mobile (<768px), display the fixed 4-tab bottom navigation (Kalender, Tersimpan, Absensi, Sertifikat). On desktop (>=768px), display the left sidebar with role-divided menus (Mahasiswa, Panitia Event, Admin Sistem).",
+    "All copy must be in clear Indonesian (Bahasa Indonesia) per the design spec: 'Kalender Event', 'Seminar Karier Digital', 'Sisa kuota 38 dari 100', 'Terdaftar | Pengingat aktif', 'Status kehadiran: Hadir', 'Unduh PDF', 'Pindai QR Check-In', 'Satu NIM hanya bisa mendaftar sekali'.",
+    "Implement the 16 use cases across Mahasiswa, Panitia Event, and Admin Sistem cleanly: event calendar browsing, bookmarking, reminders with notifications, registration with digital ticket QR code, QR check-in & check-out scanner with time windows, certificate generation & PDF download, event proposal submission with approval workflow, venue QR projector modal for panitia, manual check-in override, and admin recap/statistics with charts.",
+    "Ensure all interactive elements have data-testid attributes for testing."
+  ]
+}

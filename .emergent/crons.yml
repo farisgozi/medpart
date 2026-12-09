@@ -1,0 +1,8 @@
+crons:
+  - name: event-reminders
+    description: "Sends due Medpart event reminders by email and in-app notification every 15 minutes"
+    cron: "*/15 * * * *"
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    endpoint: "{{BASE_URL}}/api/cron/pengingat"
+    method: POST
+    enabled: true
