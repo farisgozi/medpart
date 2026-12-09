@@ -131,10 +131,9 @@ async def daftar_event(event_id: str, body: DaftarIn, member: dict = Depends(cur
     owner = await db.users.find_one({"nim": body.nim, "user_id": {"$ne": uid}}, {"_id": 0, "user_id": 1})
     if owner:
         raise HTTPException(409, "NIM sudah digunakan oleh akun lain")
-    # Atomic quota claim: only increments while seats remain.
-    claimed = await db.events.find_one_and_update(
-        {"id": event_id, "$expr": {"$lt": [{"$ifNull": ["$terdaftar", 0]}, "$kuota"]}},
-        {"$inc": {"terdaftar": 1}}, projection={"_id": 0, "terdaftar": 1}, return_document=ReturnDocument.AFTER)
+    if int(ev.get("terdaftar") or 0) >= int(ev["kuota"]):
+        raise HTTPException(409, "Pendaftaran tidak dapat dilakukan: kuota event sudah penuh")
+    claimed = await db.events.claim_seat(event_id)
     if not claimed:
         raise HTTPException(409, "Pendaftaran tidak dapat dilakukan: kuota event sudah penuh")
     doc = {"id": new_id(), "id_event": event_id, "id_mahasiswa": uid, "nama": body.nama, "nim": body.nim,

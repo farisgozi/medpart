@@ -292,6 +292,26 @@ class Collection:
     async def delete_one(self, filt: dict) -> None:
         await self.delete_many(filt)
 
+    async def claim_seat(self, event_id: str) -> dict | None:
+        """Naikkan `terdaftar` satu jika masih di bawah `kuota` (atomik, khusus koleksi events)."""
+        if self.name != "events":
+            raise ValueError("claim_seat hanya untuk events")
+        sql = """
+            UPDATE documents
+            SET data = jsonb_set(
+                data, '{terdaftar}',
+                to_jsonb(COALESCE((data->>'terdaftar')::int, 0) + 1),
+                true
+            )
+            WHERE collection = 'events'
+              AND doc_pk = %s
+              AND COALESCE((data->>'terdaftar')::int, 0) < (data->>'kuota')::int
+            RETURNING data
+        """
+        async with db_conn() as conn:
+            row = await (await conn.execute(sql, (event_id,))).fetchone()
+        return dict(row["data"]) if row else None
+
     async def delete_many(self, filt: dict) -> None:
         params: list[Any] = [self.name]
         where = compile_filter(filt, params)
