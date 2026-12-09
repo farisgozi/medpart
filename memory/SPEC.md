@@ -5,10 +5,10 @@ activity / sequence / class diagrams (`project-medpart.7z`) and a mobile UI refe
 desktop: left sidebar (`components/layout/AppShell.tsx`).
 
 ## Roles & auth
-- Emergent-managed Clerk, **email + password** (`/sign-in`, `/sign-up`). Backend verifies the Clerk session
-  (`clerk_auth.py`), `lib/authz.py` maps it to an app user in `db.users` with a role.
+- Auth mandiri: **email/NIM + password** (`/sign-in`, `/sign-up`). Backend (`session_auth.py`, `routers/auth.py`)
+  mengeluarkan JWT di cookie HttpOnly; `lib/authz.py` memuat user dari `db.users` beserta role.
 - Roles: `mahasiswa` (default on sign-up), `panitia` (Panitia Event, granted by admin via role request),
-  `admin` (Admin Sistem). Emails listed in `ADMIN_EMAIL` (backend/.env, = admin@medpart.com) become admin on first sign-in.
+  `admin` (Admin Sistem, ditetapkan lewat database / skrip demo, bukan otomatis dari email).
 - Server-side guards: `require_role(...)`, `require_organizer` (panitia+admin, panitia scoped to own `panitia` org),
   `require_panitia_only`. Last admin cannot be demoted (409).
 - Test accounts: see `memory/test_credentials.md`.
@@ -32,7 +32,7 @@ desktop: left sidebar (`components/layout/AppShell.tsx`).
 | 16 Rekapitulasi | admin | stats by period/category, chart, CSV download | `/admin/rekap` | GET /admin/rekap |
 | Profil / minta role panitia / notifikasi | all | edit profile, request panitia role, bell | `/profil`, header bell | /me, /me/profil, /me/role-request, /notifikasi |
 
-## Data (MongoDB collections)
+## Data (Postgres / koleksi dokumen JSON)
 users, panitia (organizer orgs), kategori, events, pengajuan (proposals), pendaftaran (registrations, ticket code),
 kehadiran (check-in/out + penanganan), bookmarks, pengingat (reminders), notifikasi, role_requests,
 draft_sertifikat, sertifikat (issued, verify code), files (object-storage metadata), cron_runs.

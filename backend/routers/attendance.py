@@ -1,7 +1,7 @@
 """Student side of UC-04/05/06: my registrations, digital ticket, QR check-in and check-out."""
 
 from fastapi import APIRouter, Depends, HTTPException
-from pymongo import ReturnDocument
+from lib.db import ReturnDocument
 
 from lib.authz import current_member
 from lib.db import db

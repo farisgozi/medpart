@@ -1,7 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
-import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
-import AuthBridge from "@/components/auth/AuthBridge";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import AppShell from "@/components/layout/AppShell";
 import { RequireAuth, RequireRole } from "@/components/guards";
 import Home from "@/pages/Home";
@@ -28,12 +27,11 @@ import AdminUsers from "@/pages/admin/AdminUsers";
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
   return (
-    <ClerkAuthProvider>
-      <AuthBridge />
+    <AuthProvider>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/sign-in/*" element={<AuthPage mode="sign-in" />} />
-        <Route path="/sign-up/*" element={<AuthPage mode="sign-up" />} />
+        <Route path="/sign-in" element={<AuthPage mode="sign-in" />} />
+        <Route path="/sign-up" element={<AuthPage mode="sign-up" />} />
         <Route element={<AppShell />}>
           {/* Public (guest can browse the calendar) */}
           <Route path="/kalender" element={<Kalender />} />
@@ -60,6 +58,6 @@ export default function App() {
         </Route>
       </Routes>
       <Toaster richColors position="bottom-right" />
-    </ClerkAuthProvider>
+    </AuthProvider>
   );
 }

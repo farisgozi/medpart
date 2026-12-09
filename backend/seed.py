@@ -92,10 +92,20 @@ async def seed(reset: bool) -> None:
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
     for kid, nama, desk in KATEGORI:
-        await db.kategori.update_one({"id": kid}, {"$set": {"nama_kategori": nama, "deskripsi": desk, "seed": True}}, upsert=True)
+        await db.kategori.update_one(
+            {"id": kid},
+            {"$set": {"id": kid, "nama_kategori": nama, "deskripsi": desk, "seed": True}},
+            upsert=True,
+        )
     for pid, uid, org, kontak in PANITIA:
-        await db.panitia.update_one({"id": pid}, {"$setOnInsert": {"user_id": uid, "created_at": iso_utc()},
-                                                  "$set": {"nama_organisasi": org, "kontak": kontak, "seed": True}}, upsert=True)
+        await db.panitia.update_one(
+            {"id": pid},
+            {
+                "$set": {"id": pid, "nama_organisasi": org, "kontak": kontak, "seed": True},
+                "$setOnInsert": {"user_id": uid, "created_at": iso_utc()},
+            },
+            upsert=True,
+        )
     panitia = {p["id"]: p async for p in db.panitia.find({}, {"_id": 0})}
 
     # Live event: started an hour ago, check-in and check-out windows are open right now (demo of UC-04..06).

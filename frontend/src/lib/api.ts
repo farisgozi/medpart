@@ -18,29 +18,13 @@ export class ApiError extends Error {
 
 type JsonBody = unknown;
 
-// Clerk session token provider, registered once by <AuthBridge/> inside ClerkProvider.
-// Sent as `Authorization: Bearer` (Clerk tokens are short-lived; getToken() refreshes them).
-let tokenGetter: (() => Promise<string | null>) | null = null;
-export function setTokenGetter(fn: (() => Promise<string | null>) | null): void {
-  tokenGetter = fn;
-}
-
-async function authHeaders(): Promise<Record<string, string>> {
-  if (!tokenGetter) return {};
-  try {
-    const token = await tokenGetter();
-    return token ? { Authorization: `Bearer ${token}` } : {};
-  } catch {
-    return {};
-  }
-}
-
 async function request<T>(method: string, path: string, body?: JsonBody): Promise<T> {
-  const headers: Record<string, string> = { ...(await authHeaders()) };
+  const headers: Record<string, string> = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const res = await fetch(`${BASE}${path}`, {
     method,
     headers,
+    credentials: "include",
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 
@@ -67,14 +51,14 @@ export const apiDelete = <T>(path: string) => request<T>("DELETE", path);
 export async function apiUpload<T>(path: string, file: File): Promise<T> {
   const form = new FormData();
   form.append("file", file);
-  const res = await fetch(`${BASE}${path}`, { method: "POST", headers: await authHeaders(), body: form });
+  const res = await fetch(`${BASE}${path}`, { method: "POST", credentials: "include", body: form });
   if (!res.ok) throw new ApiError(res.status, await res.json().catch(() => null));
   return (await res.json()) as T;
 }
 
 /** Authenticated binary download (PDFs, uploaded images) — <img>/<a> cannot send the header. */
 export async function apiBlob(path: string): Promise<Blob> {
-  const res = await fetch(`${BASE}${path}`, { headers: await authHeaders() });
+  const res = await fetch(`${BASE}${path}`, { credentials: "include" });
   if (!res.ok) throw new ApiError(res.status, await res.json().catch(() => null));
   return await res.blob();
 }

@@ -1,17 +1,17 @@
-import { useAuth } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { apiGet } from "@/lib/api";
 import type { EventMyStatus, Kategori, Me, TodayOut } from "@/lib/types";
 import { dateToKey } from "@/lib/format";
 
 export function useMe() {
   const { isSignedIn, isLoaded } = useAuth();
-  const q = useQuery({ queryKey: ["me"], queryFn: () => apiGet<Me>("/me"), enabled: !!isSignedIn, staleTime: 30_000 });
+  const q = useQuery({ queryKey: ["me"], queryFn: () => apiGet<Me>("/me"), enabled: isSignedIn, staleTime: 30_000 });
   return {
     me: q.data,
     isLoaded,
-    isSignedIn: !!isSignedIn,
-    isLoading: !isLoaded || (!!isSignedIn && q.isLoading),
+    isSignedIn,
+    isLoading: !isLoaded || (isSignedIn && q.isLoading),
     isError: q.isError,
   };
 }
@@ -31,6 +31,6 @@ export function useMyEventStatus(eventId: string | undefined) {
   return useQuery({
     queryKey: ["event-saya", eventId],
     queryFn: () => apiGet<EventMyStatus>(`/events/${eventId}/saya`),
-    enabled: !!isSignedIn && !!eventId,
+    enabled: isSignedIn && !!eventId,
   });
 }

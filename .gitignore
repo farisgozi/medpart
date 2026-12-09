@@ -4,6 +4,9 @@
 .idea/
 .vscode/
 
+# Local object storage (self-hosted)
+backend/data/objects/
+
 # Dependencies
 node_modules/
 /node_modules

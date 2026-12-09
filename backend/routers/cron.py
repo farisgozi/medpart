@@ -3,11 +3,12 @@
 import hmac
 import logging
 import os
+import secrets
 from collections import defaultdict
 from html import escape
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
-from pymongo.errors import DuplicateKeyError
+from lib.db import DuplicateKeyError
 
 from emailer import email_layout, send_batched
 from lib.db import db
@@ -59,6 +60,35 @@ async def _run(base_url: str) -> None:
         logger.info("Reminder cron done: %s", result)
     except Exception:
         logger.exception("Reminder cron failed")
+
+
+def _cron_bearer_ok(request: Request) -> bool:
+    for key in ("CRON_SECRET", "WEBHOOK_CRON_SECRET"):
+        secret = (os.environ.get(key) or "").strip()
+        if not secret:
+            continue
+        auth = request.headers.get("authorization", "")
+        token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+        if token and hmac.compare_digest(token, secret):
+            return True
+    return False
+
+
+@router.get("/pengingat")
+async def cron_pengingat_vercel(request: Request):
+    """Dipanggil otomatis oleh Vercel Cron (GET + header x-vercel-cron + Bearer CRON_SECRET)."""
+    is_vercel = request.headers.get("x-vercel-cron") == "1"
+    if not is_vercel:
+        raise HTTPException(404, "Not found")
+    if not _cron_bearer_ok(request):
+        raise HTTPException(401, "Unauthorized")
+    run_id = request.headers.get("x-vercel-cron-job-id") or secrets.token_hex(8)
+    try:
+        await db.cron_runs.insert_one({"run_id": str(run_id), "schedule_id": "vercel", "created_at": iso_utc()})
+    except DuplicateKeyError:
+        return {"status": "duplicate"}
+    result = await process_due_reminders(public_base_url(request))
+    return {"status": "ok", **result}
 
 
 @router.post("/pengingat", status_code=202)

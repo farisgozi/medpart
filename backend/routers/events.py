@@ -4,8 +4,7 @@ import re
 from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pymongo import ReturnDocument
-from pymongo.errors import DuplicateKeyError
+from lib.db import DuplicateKeyError, ReturnDocument
 
 from lib.authz import current_member
 from lib.db import db

@@ -1,8 +1,14 @@
-import { Link } from "react-router-dom";
-import { SignIn, SignUp } from "@clerk/react";
-import { Award, CalendarDays, QrCode } from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Award, CalendarDays, Loader2, QrCode } from "lucide-react";
+import { toast } from "sonner";
 import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { LogoMark } from "@/components/common";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { errorMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const FEATURES = [
@@ -12,6 +18,47 @@ const FEATURES = [
 ];
 
 export default function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
+  const navigate = useNavigate();
+  const { login, register } = useAuth();
+  const [pending, setPending] = useState(false);
+  const [loginId, setLoginId] = useState("");
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [nama, setNama] = useState("");
+  const [nim, setNim] = useState("");
+
+  const goHome = () => navigate("/", { replace: true });
+
+  const onSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPending(true);
+    try {
+      await login(loginId.trim(), password);
+      toast.success("Selamat datang!");
+      goHome();
+    } catch (err) {
+      toast.error(errorMessage(err, "Gagal masuk"));
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const onSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (nama.trim().length < 2) return toast.error("Nama wajib diisi");
+    if (!/^\d{8,15}$/.test(nim)) return toast.error("NIM 8–15 digit angka");
+    setPending(true);
+    try {
+      await register({ email: email.trim(), password, nama: nama.trim(), nim });
+      toast.success("Akun berhasil dibuat");
+      goHome();
+    } catch (err) {
+      toast.error(errorMessage(err, "Gagal mendaftar"));
+    } finally {
+      setPending(false);
+    }
+  };
+
   return (
     <div className="min-h-svh bg-page lg:grid lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative hidden overflow-hidden bg-navy p-12 text-white lg:flex lg:flex-col lg:justify-between">
@@ -52,16 +99,108 @@ export default function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
             {mode === "sign-in" ? "Medpart" : "Buat akun Medpart"}
           </h1>
           <p className="mt-1 text-sm text-slate-mp">
-            {mode === "sign-in" ? "Event kampus dalam satu tempat" : "Daftar dengan email kampus, lalu lengkapi NIM di profil."}
+            {mode === "sign-in" ? "Masuk dengan email atau NIM" : "Daftar sebagai mahasiswa — email kampus & NIM."}
           </p>
         </div>
-        <div data-testid={mode === "sign-in" ? "clerk-sign-in" : "clerk-sign-up"}>
+
+        <div className="w-full max-w-[400px]" data-testid={mode === "sign-in" ? "auth-sign-in" : "auth-sign-up"}>
           {mode === "sign-in" ? (
-            <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp />
+            <form onSubmit={onSignIn} className="mp-card space-y-4 p-5" noValidate>
+              <div className="space-y-1.5">
+                <Label htmlFor="login">Email atau NIM</Label>
+                <Input
+                  id="login"
+                  data-testid="sign-in-login"
+                  className="mp-input"
+                  autoComplete="username"
+                  value={loginId}
+                  onChange={(e) => setLoginId(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Kata sandi</Label>
+                <Input
+                  id="password"
+                  data-testid="sign-in-password"
+                  className="mp-input"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
+              </div>
+              <Button type="submit" disabled={pending} className="mp-btn w-full" data-testid="sign-in-submit">
+                {pending && <Loader2 className="h-4 w-4 animate-spin" />} Masuk
+              </Button>
+              <p className="text-center text-sm text-slate-mp">
+                Belum punya akun?{" "}
+                <Link to="/sign-up" className="font-semibold text-navy hover:underline">
+                  Daftar
+                </Link>
+              </p>
+            </form>
           ) : (
-            <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" />
+            <form onSubmit={onSignUp} className="mp-card space-y-4 p-5" noValidate>
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  data-testid="sign-up-email"
+                  className="mp-input"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="signup-password">Kata sandi</Label>
+                <Input
+                  id="signup-password"
+                  data-testid="sign-up-password"
+                  className="mp-input"
+                  type="password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="nama">Nama lengkap</Label>
+                <Input id="nama" data-testid="sign-up-nama" className="mp-input" value={nama} onChange={(e) => setNama(e.target.value)} required />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="nim">NIM</Label>
+                <Input
+                  id="nim"
+                  data-testid="sign-up-nim"
+                  className="mp-input"
+                  inputMode="numeric"
+                  value={nim}
+                  onChange={(e) => setNim(e.target.value.replace(/\D/g, ""))}
+                  placeholder="418250100XX"
+                  required
+                />
+              </div>
+              <Button type="submit" disabled={pending} className="mp-btn w-full" data-testid="sign-up-submit">
+                {pending && <Loader2 className="h-4 w-4 animate-spin" />} Daftar
+              </Button>
+              <p className="text-center text-sm text-slate-mp">
+                Sudah punya akun?{" "}
+                <Link to="/sign-in" className="font-semibold text-navy hover:underline">
+                  Masuk
+                </Link>
+              </p>
+            </form>
           )}
         </div>
+
         <Link
           to="/kalender"
           data-testid="guest-calendar-button"

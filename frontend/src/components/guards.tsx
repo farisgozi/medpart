@@ -1,21 +1,17 @@
 import type { ReactNode } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { Show } from "@clerk/react";
 import { ShieldAlert } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CardSkeleton, EmptyState, ErrorNote } from "@/components/common";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useMe } from "@/hooks/useMe";
 import type { Role } from "@/lib/types";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Show when="signed-in">{children}</Show>
-      <Show when="signed-out">
-        <Navigate to="/sign-in" replace />
-      </Show>
-    </>
-  );
+  const { isLoaded, isSignedIn } = useAuth();
+  if (!isLoaded) return <CardSkeleton rows={2} />;
+  if (!isSignedIn) return <Navigate to="/sign-in" replace />;
+  return <>{children}</>;
 }
 
 /** UI-side gate only; the server re-checks the role on every request. */

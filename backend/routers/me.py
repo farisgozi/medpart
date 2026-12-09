@@ -1,7 +1,7 @@
 """Profile, role request (UC-15 requester side), notifications and server 'today'."""
 
 from fastapi import APIRouter, Depends, HTTPException
-from pymongo.errors import DuplicateKeyError
+from lib.db import DuplicateKeyError
 
 from lib.authz import current_member
 from lib.dates import today_iso

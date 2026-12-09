@@ -5,7 +5,7 @@ import logging
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pymongo import ReturnDocument
+from lib.db import ReturnDocument
 
 from lib.authz import ENV, IN_ENV, RANK, ROLES, effective_role, require_role
 from lib.db import db

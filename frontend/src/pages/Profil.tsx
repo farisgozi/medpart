@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useClerk } from "@clerk/react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { toast } from "sonner";
 import { Building2, Loader2, LogOut, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,6 @@ import { useMe } from "@/hooks/useMe";
 import { apiPost, apiPut, errorMessage } from "@/lib/api";
 import type { Me, ProfileUpdate, RoleRequest, RoleRequestCreate } from "@/lib/types";
 import { fmtTanggal } from "@/lib/format";
-import { endSession } from "@/lib/session";
 
 const ROLE_LABEL = { admin: "Admin Sistem", panitia: "Panitia Event", mahasiswa: "Mahasiswa" } as const;
 
@@ -146,7 +145,7 @@ function RoleRequestCard({ me }: { me: Me }) {
 
 export default function Profil() {
   const { me, isLoading, isError } = useMe();
-  const { signOut } = useClerk();
+  const { logout } = useAuth();
   if (isLoading) return <CardSkeleton rows={2} />;
   if (isError || !me) return <ErrorNote />;
   return (
@@ -155,7 +154,7 @@ export default function Profil() {
         title="Profil"
         subtitle={<span data-testid="profile-role">{ROLE_LABEL[me.role]}</span>}
         action={
-          <Button variant="outline" data-testid="profile-logout-button" onClick={() => endSession(signOut)} className="mp-btn border-line text-red-mp hover:bg-[#FEF2F2] hover:text-red-mp">
+          <Button variant="outline" data-testid="profile-logout-button" onClick={() => void logout("/sign-in")} className="mp-btn border-line text-red-mp hover:bg-[#FEF2F2] hover:text-red-mp">
             <LogOut className="h-4 w-4" /> Keluar
           </Button>
         }

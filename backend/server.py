@@ -12,27 +12,34 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
-from lib.db import client, db, ensure_indexes  # noqa: E402,F401
-
-try:  # launched as `backend.server` (the default)
-    from backend.clerk_auth import clerk_router, require_user  # noqa: F401
-except ModuleNotFoundError:  # launched from inside backend/ as `server`
-    from clerk_auth import clerk_router, require_user  # noqa: F401
+from lib.db import close_pool, db, ensure_indexes  # noqa: E402,F401
 
 from lib.authz import move_retired_roles  # noqa: E402
-from routers import admin, attendance, certificates, cron, events, me, panitia  # noqa: E402
+from routers import admin, attendance, auth, certificates, cron, events, me, panitia, setup  # noqa: E402
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
+def _on_vercel() -> bool:
+    return bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+    if _on_vercel():
+        try:
+            await ensure_indexes()
+            await move_retired_roles()
+        except Exception as exc:
+            logger.warning("Database belum terhubung (pasang Neon/Postgres di Vercel): %s", exc)
+        yield
+        return
+    app.state.index_task = asyncio.create_task(ensure_indexes())
     await move_retired_roles()
     yield
-    app.state.index_task.cancel()  # stop a build still running before its client closes
+    app.state.index_task.cancel()
     with suppress(asyncio.CancelledError):
         await app.state.index_task
-    client.close()
+    await close_pool()
 
 
 # Create the main app without a prefix
@@ -47,7 +54,7 @@ async def root():
     return {"message": "Medpart API"}
 
 
-for module in (me, events, attendance, panitia, certificates, admin, cron):
+for module in (auth, setup, me, events, attendance, panitia, certificates, admin, cron):
     api_router.include_router(module.router)
 
 app.add_middleware(
@@ -66,5 +73,4 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Include the routers in the main app (must stay last)
-app.include_router(clerk_router)  # /api/clerk/config and /api/__clerk/*
 app.include_router(api_router)

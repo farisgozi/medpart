@@ -10,8 +10,7 @@ from typing import Literal
 import requests
 from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile
 from PIL import Image
-from pymongo import ReturnDocument
-from pymongo.errors import DuplicateKeyError
+from lib.db import DuplicateKeyError, ReturnDocument
 from pypdf import PdfReader
 from starlette.concurrency import run_in_threadpool
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Show, useClerk } from "@clerk/react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import {
   Award, BarChart3, Bookmark, CalendarDays, CheckSquare, FilePlus2, FileBadge, Layers, LogIn, LogOut, Menu, QrCode, UserCheck,
   UserRound, Users,
@@ -12,7 +12,6 @@ import { LogoMark } from "@/components/common";
 import NotificationBell from "@/components/layout/NotificationBell";
 import { useMe } from "@/hooks/useMe";
 import type { Role } from "@/lib/types";
-import { endSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -56,6 +55,30 @@ function sections(role: Role | undefined) {
 
 const ROLE_LABEL: Record<Role, string> = { admin: "Admin Sistem", panitia: "Panitia Event", mahasiswa: "Mahasiswa" };
 
+function AuthTopbarActions() {
+  const { isSignedIn } = useAuth();
+  if (isSignedIn) {
+    return (
+      <>
+        <NotificationBell />
+        <Link
+          to="/profil"
+          data-testid="topbar-profile-link"
+          aria-label="Profil"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-navy-muted hover:text-navy md:hidden"
+        >
+          <UserRound className="h-5 w-5" />
+        </Link>
+      </>
+    );
+  }
+  return (
+    <Link to="/sign-in" data-testid="topbar-login-button" className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-xl px-4 font-semibold")}>
+      Masuk
+    </Link>
+  );
+}
+
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const { me } = useMe();
   return (
@@ -90,32 +113,33 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
 
 function AccountBlock() {
   const { me } = useMe();
-  const { signOut } = useClerk();
+  const { isSignedIn, logout } = useAuth();
   return (
     <div className="border-t border-line p-3">
-      <Show when="signed-in">
-        <Link to="/profil" data-testid="sidebar-profil" className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-page">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-muted text-sm font-bold text-navy">
-            {(me?.nama || me?.email || "?").slice(0, 1).toUpperCase()}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p data-testid="sidebar-user-name" className="truncate text-sm font-semibold text-ink">{me?.nama || me?.email || "Akun saya"}</p>
-            <p data-testid="sidebar-user-role" className="text-xs text-slate-mp">{me ? ROLE_LABEL[me.role] : "Memuat…"}</p>
-          </div>
-        </Link>
-        <button
-          data-testid="sidebar-logout-button"
-          onClick={() => endSession(signOut)}
-          className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-mp transition-colors hover:bg-[#FEF2F2] hover:text-red-mp"
-        >
-          <LogOut className="h-4 w-4" /> Keluar
-        </button>
-      </Show>
-      <Show when="signed-out">
+      {isSignedIn ? (
+        <>
+          <Link to="/profil" data-testid="sidebar-profil" className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-page">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-muted text-sm font-bold text-navy">
+              {(me?.nama || me?.email || "?").slice(0, 1).toUpperCase()}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p data-testid="sidebar-user-name" className="truncate text-sm font-semibold text-ink">{me?.nama || me?.email || "Akun saya"}</p>
+              <p data-testid="sidebar-user-role" className="text-xs text-slate-mp">{me ? ROLE_LABEL[me.role] : "Memuat…"}</p>
+            </div>
+          </Link>
+          <button
+            data-testid="sidebar-logout-button"
+            onClick={() => void logout("/sign-in")}
+            className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-mp transition-colors hover:bg-[#FEF2F2] hover:text-red-mp"
+          >
+            <LogOut className="h-4 w-4" /> Keluar
+          </button>
+        </>
+      ) : (
         <Link to="/sign-in" data-testid="sidebar-login-button" className={cn(buttonVariants(), "mp-btn w-full gap-2")}>
           <LogIn className="h-4 w-4" /> Masuk
         </Link>
-      </Show>
+      )}
     </div>
   );
 }
@@ -187,22 +211,7 @@ export default function AppShell() {
             Sistem Media Partner Organisasi
           </p>
           <div className="flex items-center gap-1">
-            <Show when="signed-in">
-              <NotificationBell />
-              <Link
-                to="/profil"
-                data-testid="topbar-profile-link"
-                aria-label="Profil"
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-navy-muted hover:text-navy md:hidden"
-              >
-                <UserRound className="h-5 w-5" />
-              </Link>
-            </Show>
-            <Show when="signed-out">
-              <Link to="/sign-in" data-testid="topbar-login-button" className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-xl px-4 font-semibold")}>
-                Masuk
-              </Link>
-            </Show>
+            <AuthTopbarActions />
           </div>
         </header>
 
